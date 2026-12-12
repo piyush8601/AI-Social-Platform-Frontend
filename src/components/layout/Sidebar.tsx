@@ -1,0 +1,8 @@
+import { NavLink } from 'react-router-dom';
+import { Activity, BadgeCheck, Building2, CalendarClock, ChevronRight, FileText, LayoutDashboard, Sparkles } from 'lucide-react';
+const links = [
+  { to: '/', label: 'Overview', icon: LayoutDashboard }, { to: '/businesses', label: 'Businesses', icon: Building2 },
+  { to: '/posts', label: 'Posts', icon: FileText }, { to: '/approvals', label: 'Approvals', icon: BadgeCheck },
+  { to: '/publishing', label: 'Publishing', icon: CalendarClock }, { to: '/studio', label: 'AI Content Studio', icon: Sparkles },
+];
+export function Sidebar() { return <aside className="sidebar"><div className="brand"><div className="brand-mark"><Activity size={19} /></div><span>social<span className="brand-accent">studio</span><small>CONTENT WORKSPACE</small></span></div><div className="workspace-switch"><div className="workspace-avatar">S</div><span><strong>Social team</strong><small>Workspace</small></span><ChevronRight size={15} /></div><div className="nav-label">WORKSPACE</div><nav>{links.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}><Icon size={17} /><span>{label}</span>{label === 'Approvals' && <i className="nav-dot" />}</NavLink>)}</nav><div className="sidebar-bottom"><div className="sim-note"><span className="pulse-dot" />Publishing is simulated</div><div className="profile"><div className="profile-avatar">ST</div><span><strong>Studio team</strong><small>Local workspace</small></span><button aria-label="Profile options">···</button></div></div></aside>; }

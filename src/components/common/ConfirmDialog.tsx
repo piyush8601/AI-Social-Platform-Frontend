@@ -1,0 +1,2 @@
+import { Modal } from './Modal'; import { Button } from './Button';
+export function ConfirmDialog({ title, detail, onCancel, onConfirm, busy }: { title: string; detail: string; onCancel: () => void; onConfirm: () => void; busy?: boolean }) { return <Modal title={title} onClose={onCancel}><p className="modal-copy">{detail}</p><div className="form-actions"><Button variant="secondary" onClick={onCancel}>Cancel</Button><Button variant="danger" busy={busy} onClick={onConfirm}>Confirm</Button></div></Modal>; }
