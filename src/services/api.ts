@@ -1,4 +1,5 @@
 import axios, { AxiosError } from 'axios';
+import { ENV } from '../config/env';
 
 export interface ApiError { 
   message: string; 
@@ -6,7 +7,7 @@ export interface ApiError {
 }
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api/v1',
+  baseURL: ENV.API_BASE_URL || 'http://localhost:3000/api/v1',
   headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
 });
 
